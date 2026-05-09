@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🦁 ZooMind AI Ultimate</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#050505;
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+color:white;
+}
+
+/* BACKGROUND */
+
+body::before{
+content:'';
+position:absolute;
+width:250%;
+height:250%;
+background:
+radial-gradient(circle at center, rgba(255,215,0,.08), transparent 35%);
+animation:bgRotate 45s linear infinite;
+}
+
+@keyframes bgRotate{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+/* PARTICLES */
+
+.particle{
+position:absolute;
+background:gold;
+border-radius:50%;
+opacity:.16;
+animation:float linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(110vh);}
+to{transform:translateY(-120vh);}
+}
+
+/* CONTAINER */
+
+.container{
+position:relative;
+z-index:5;
+
+width:92%;
+max-width:860px;
+
+background:rgba(10,10,10,.95);
+
+border:2px solid rgba(255,215,0,.15);
+
+border-radius:26px;
+
+padding:16px;
+
+backdrop-filter:blur(12px);
+
+box-shadow:
+0 0 35px rgba(255,215,0,.08),
+inset 0 0 20px rgba(255,215,0,.04);
+}
+
+/* TITLE */
+
+h1{
+font-family:'Cinzel',serif;
+font-size:2rem;
+text-align:center;
+color:#FFD700;
+text-shadow:0 0 12px rgba(255,215,0,.35);
+}
+
+.subtitle{
+text-align:center;
+margin-top:4px;
+margin-bottom:10px;
+color:#cfb96d;
+font-size:.85rem;
+}
+
+/* CARD */
+
+.card{
+background:linear-gradient(145deg,#111,#1a1a1a);
+
+border:1px solid rgba(255,215,0,.10);
+
+border-radius:20px;
+
+padding:15px;
+
+min-height:130px;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+/* QUESTION */
+
+.question{
+font-size:1.1rem;
+text-align:center;
+line-height:1.4;
+color:#fff3c7;
+margin-bottom:14px;
+}
+
+/* BUTTONS */
+
+.buttons{
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+button{
+border:none;
+cursor:pointer;
+padding:10px 22px;
+border-radius:12px;
+font-size:.9rem;
+font-weight:700;
+transition:.2s;
+min-width:120px;
+}
+
+.yes{
+background:linear-gradient(135deg,#FFD700,#ffb300);
+color:black;
+}
+
+.no{
+background:#111;
+color:#FFD700;
+border:1px solid rgba(255,215,0,.25);
+}
+
+.restart{
+background:linear-gradient(135deg,#FFD700,#ff9800);
+color:black;
+}
+
+button:hover{
+transform:translateY(-3px) scale(1.04);
+}
+
+/* GUESS */
+
+.guess{
+margin-top:10px;
+font-size:2rem;
+font-weight:700;
+color:#FFD700;
+text-align:center;
+animation:pulse 1.4s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+/* PROGRESS */
+
+.progressWrap{
+margin-top:10px;
+}
+
+.progressBar{
+width:100%;
+height:8px;
+background:#111;
+border-radius:20px;
+overflow:hidden;
+}
+
+.progress{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#FFD700,#ff9800);
+transition:.4s;
+}
+
+/* STATUS */
+
+.status{
+text-align:center;
+margin-top:7px;
+color:#e2cc82;
+font-size:.8rem;
+min-height:18px;
+}
+
+.remaining{
+text-align:center;
+margin-top:3px;
+font-size:.75rem;
+color:#a28f54;
+}
+
+/* LOGS */
+
+.logs{
+margin-top:8px;
+height:70px;
+overflow:hidden;
+border-top:1px solid rgba(255,215,0,.06);
+padding-top:5px;
+}
+
+.log{
+font-size:.7rem;
+color:#8e7c44;
+margin:2px 0;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+h1{
+font-size:1.6rem;
+}
+
+.question{
+font-size:.95rem;
+}
+
+button{
+width:100%;
+}
+
+.logs{
+height:55px;
+}
+
+.card{
+min-height:115px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🦁 ZooMind AI</h1>
+
+<div class="subtitle">
+Think of ANY animal and the Golden Oracle will find it 🔮
+</div>
+
+<div class="card">
+
+<div class="question" id="question">
+Loading...
+</div>
+
+<div class="buttons" id="buttons">
+
+<button class="yes" onclick="answer(true)">
+✨ YES
+</button>
+
+<button class="no" onclick="answer(false)">
+🖤 NO
+</button>
+
+</div>
+
+<div class="guess" id="guess"></div>
+
+</div>
+
+<div class="progressWrap">
+
+<div class="progressBar">
+<div class="progress" id="progress"></div>
+</div>
+
+<div class="status" id="status">
+🧠 AI awakening...
+</div>
+
+<div class="remaining" id="remaining">
+Animals remaining: 0
+</div>
+
+<div class="logs" id="logs"></div>
+
+</div>
+
+</div>
+
+<script>
+
+/* PARTICLES */
+
+for(let i=0;i<45;i++){
+
+const p=document.createElement('div');
+
+p.classList.add('particle');
+
+let size=Math.random()*4+2;
+
+p.style.width=size+'px';
+p.style.height=size+'px';
+
+p.style.left=Math.random()*100+'vw';
+
+p.style.animationDuration=
+(Math.random()*10+8)+'s';
+
+document.body.appendChild(p);
+
+}
+
+/* =========================
+ANIMALS
+========================= */
+
+const animals=[
+
+{name:"🦁 Lion",traits:{type:"mammal",carnivore:true,big:true,jungle:true,fur:true}},
+{name:"🐯 Tiger",traits:{type:"mammal",carnivore:true,big:true,jungle:true,stripes:true,fur:true}},
+{name:"🐘 Elephant",traits:{type:"mammal",big:true,trunk:true,gray:true}},
+{name:"🦒 Giraffe",traits:{type:"mammal",big:true,longNeck:true,spots:true}},
+{name:"🦓 Zebra",traits:{type:"mammal",stripes:true,blackWhite:true}},
+{name:"🐊 Crocodile",traits:{type:"reptile",water:true,scales:true,carnivore:true}},
+{name:"🐍 Snake",traits:{type:"reptile",scales:true,legs:false}},
+{name:"🦎 Lizard",traits:{type:"reptile",scales:true,legs:true}},
+{name:"🐢 Turtle",traits:{type:"reptile",water:true,shell:true}},
+{name:"🦈 Shark",traits:{type:"fish",water:true,carnivore:true}},
+{name:"🐬 Dolphin",traits:{type:"mammal",water:true,smart:true}},
+{name:"🦅 Eagle",traits:{type:"bird",fly:true,carnivore:true}},
+{name:"🦜 Parrot",traits:{type:"bird",fly:true,colorful:true,smart:true}},
+{name:"🐧 Penguin",traits:{type:"bird",water:true,blackWhite:true,fly:false}},
+{name:"🦏 Rhino",traits:{type:"mammal",horns:true,big:true,gray:true}},
+{name:"🦛 Hippo",traits:{type:"mammal",water:true,big:true}},
+{name:"🐼 Panda",traits:{type:"mammal",blackWhite:true}},
+{name:"🦘 Kangaroo",traits:{type:"mammal",jump:true}},
+{name:"🐫 Camel",traits:{type:"mammal",desert:true}},
+{name:"🦉 Owl",traits:{type:"bird",night:true,fly:true}},
+{name:"🐸 Frog",traits:{type:"amphibian",water:true,jump:true}},
+{name:"🦇 Bat",traits:{type:"mammal",fly:true,night:true}},
+{name:"🐺 Wolf",traits:{type:"mammal",carnivore:true,fur:true}},
+{name:"🦊 Fox",traits:{type:"mammal",carnivore:true,fur:true}},
+{name:"🐵 Monkey",traits:{type:"mammal",jungle:true,smart:true}},
+{name:"🦍 Gorilla",traits:{type:"mammal",jungle:true,big:true,smart:true}},
+{name:"🐻 Bear",traits:{type:"mammal",big:true,fur:true}},
+{name:"🦌 Deer",traits:{type:"mammal",horns:true,fast:true}},
+{name:"🦢 Swan",traits:{type:"bird",fly:true,water:true,white:true}},
+{name:"🦚 Peacock",traits:{type:"bird",colorful:true}},
+{name:"🐝 Bee",traits:{type:"insect",fly:true,tiny:true}},
+{name:"🕷️ Spider",traits:{type:"arachnid",tiny:true}},
+{name:"🦂 Scorpion",traits:{type:"arachnid",desert:true}},
+{name:"🐙 Octopus",traits:{type:"sea",water:true,smart:true}},
+{name:"🦀 Crab",traits:{type:"sea",water:true,shell:true}},
+{name:"🐋 Whale",traits:{type:"mammal",water:true,big:true}},
+{name:"🐇 Rabbit",traits:{type:"mammal",jump:true,small:true}},
+{name:"🐐 Goat",traits:{type:"mammal",horns:true}},
+{name:"🦥 Sloth",traits:{type:"mammal",jungle:true,slow:true}},
+{name:"🦨 Skunk",traits:{type:"mammal",blackWhite:true}},
+{name:"🦝 Raccoon",traits:{type:"mammal",blackWhite:true,smart:true}},
+{name:"🐓 Rooster",traits:{type:"bird",fly:false}},
+{name:"🦃 Turkey",traits:{type:"bird",big:true}},
+{name:"🦭 Seal",traits:{type:"mammal",water:true}},
+{name:"🦦 Otter",traits:{type:"mammal",water:true,smart:true}},
+{name:"🐎 Horse",traits:{type:"mammal",fast:true}},
+{name:"🐪 Camel",traits:{type:"mammal",desert:true}},
+{name:"🦔 Hedgehog",traits:{type:"mammal",small:true}},
+{name:"🐧 Emperor Penguin",traits:{type:"bird",water:true,big:true,blackWhite:true}}
+
+];
+
+/* =========================
+QUESTIONS
+========================= */
+
+const questions=[
+
+{key:"type",value:"mammal",q:"🧸 Is it a mammal?"},
+{key:"type",value:"reptile",q:"🐍 Is it a reptile?"},
+{key:"type",value:"bird",q:"🪶 Is it a bird?"},
+{key:"type",value:"fish",q:"🐟 Is it a fish?"},
+{key:"type",value:"amphibian",q:"🐸 Is it an amphibian?"},
+{key:"type",value:"insect",q:"🐝 Is it an insect?"},
+{key:"type",value:"arachnid",q:"🕷️ Is it an arachnid?"},
+{key:"type",value:"sea",q:"🌊 Is it mainly a sea creature?"},
+
+{key:"big",q:"📏 Is it bigger than a human?"},
+{key:"small",q:"🤏 Is it smaller than a dog?"},
+{key:"tiny",q:"🔬 Could it fit in your hand easily?"},
+
+{key:"fly",q:"🕊️ Can it fly?"},
+{key:"jump",q:"🦘 Is it known for jumping?"},
+{key:"fast",q:"⚡ Is it known for being fast?"},
+{key:"slow",q:"🐢 Is it known for moving slowly?"},
+
+{key:"water",q:"🌊 Does it spend lots of time in water?"},
+{key:"desert",q:"🏜️ Is it associated with deserts?"},
+{key:"jungle",q:"🌴 Is it associated with jungles?"},
+
+{key:"carnivore",q:"🥩 Is it mainly a meat eater?"},
+{key:"smart",q:"🧠 Is it considered highly intelligent?"},
+
+{key:"stripes",q:"🎨 Does it have stripes?"},
+{key:"spots",q:"✨ Does it have spots?"},
+{key:"blackWhite",q:"⚫⚪ Is it black and white?"},
+{key:"gray",q:"🩶 Is it mostly gray?"},
+{key:"white",q:"🤍 Is it mostly white?"},
+{key:"colorful",q:"🌈 Is it colorful?"},
+
+{key:"shell",q:"🐢 Does it have a shell?"},
+{key:"scales",q:"🛡️ Does it have scales?"},
+{key:"fur",q:"🧥 Does it have fur?"},
+
+{key:"horns",q:"🦌 Does it have horns or antlers?"},
+{key:"trunk",q:"👃 Does it have a trunk?"},
+{key:"longNeck",q:"🦒 Does it have a long neck?"},
+
+{key:"night",q:"🌙 Is it nocturnal?"},
+{key:"legs",q:"🦵 Does it have visible legs?"}
+
+];
+
+/* STATE */
+
+let remainingAnimals=[...animals];
+let askedQuestions=[];
+let currentQuestion=null;
+
+const questionEl=document.getElementById('question');
+const progress=document.getElementById('progress');
+const status=document.getElementById('status');
+const guess=document.getElementById('guess');
+const buttons=document.getElementById('buttons');
+const remaining=document.getElementById('remaining');
+const logs=document.getElementById('logs');
+
+/* LOG */
+
+function addLog(text){
+
+const div=document.createElement('div');
+
+div.classList.add('log');
+
+div.innerHTML=text;
+
+logs.prepend(div);
+
+while(logs.children.length>5){
+
+logs.removeChild(logs.lastChild);
+
+}
+
+}
+
+/* BEST QUESTION */
+
+function getBestQuestion(){
+
+let bestQuestion=null;
+let bestScore=999;
+
+questions.forEach(question=>{
+
+if(askedQuestions.includes(question.q)) return;
+
+let yes=0;
+let no=0;
+
+remainingAnimals.forEach(animal=>{
+
+let result=false;
+
+if(question.key==="type"){
+
+result=
+animal.traits.type===question.value;
+
+}else{
+
+result=
+animal.traits[question.key]===true;
+
+}
+
+if(result){
+yes++;
+}else{
+no++;
+}
+
+});
+
+const score=Math.abs(yes-no);
+
+if(yes>0 && no>0 && score<bestScore){
+
+bestScore=score;
+bestQuestion=question;
+
+}
+
+});
+
+return bestQuestion;
+
+}
+
+/* SHOW QUESTION */
+
+function showQuestion(){
+
+remaining.innerHTML=
+`🧠 Remaining Animals: ${remainingAnimals.length}`;
+
+if(remainingAnimals.length<=1){
+
+makeGuess();
+return;
+
+}
+
+currentQuestion=getBestQuestion();
+
+if(!currentQuestion){
+
+makeGuess();
+return;
+
+}
+
+askedQuestions.push(currentQuestion.q);
+
+questionEl.innerHTML=currentQuestion.q;
+
+progress.style.width=
+(
+askedQuestions.length/
+questions.length
+)*100+"%";
+
+const msgs=[
+
+"🧠 Reading neural patterns...",
+"🔮 Scanning animal kingdom...",
+"👀 Eliminating impossible animals...",
+"🦁 Tracking biological traits...",
+"✨ AI adapting in real-time...",
+"🐍 Reptile detector activated...",
+"🧬 DNA comparison running...",
+"🌍 Searching global zoo database...",
+"⚡ Calculating probabilities...",
+"👑 Golden Oracle thinking...",
+"🧩 Connecting hidden clues...",
+"🔍 Analyzing species patterns...",
+"🌌 Deep animal scan in progress...",
+"🐾 Matching evolutionary traits...",
+"🦅 Narrowing biological tree..."
+
+];
+
+status.innerHTML=
+msgs[Math.floor(Math.random()*msgs.length)];
+
+}
+
+/* ANSWER */
+
+function answer(value){
+
+addLog(
+value
+? `✨ YES → ${currentQuestion.q}`
+: `🖤 NO → ${currentQuestion.q}`
+);
+
+remainingAnimals=
+remainingAnimals.filter(animal=>{
+
+let result=false;
+
+if(currentQuestion.key==="type"){
+
+result=
+animal.traits.type===
+currentQuestion.value;
+
+}else{
+
+result=
+animal.traits[currentQuestion.key]===true;
+
+}
+
+return result===value;
+
+});
+
+showQuestion();
+
+}
+
+/* GUESS */
+
+function makeGuess(){
+
+const finalAnimal=
+remainingAnimals[0] ||
+animals[
+Math.floor(Math.random()*animals.length)
+];
+
+questionEl.innerHTML=
+"👑 THE GOLDEN ORACLE HAS SPOKEN 👑";
+
+guess.innerHTML=
+`${finalAnimal.name}`;
+
+progress.style.width="100%";
+
+let confidence=
+100-(remainingAnimals.length*4);
+
+confidence=
+Math.max(80,confidence);
+
+status.innerHTML=
+`🎯 AI Confidence: ${confidence}%`;
+
+addLog(`🎯 FINAL GUESS → ${finalAnimal.name}`);
+
+buttons.innerHTML=
+`
+<button
+class="restart"
+onclick="restartGame()">
+
+🔄 PLAY AGAIN
+
+</button>
+`;
+
+}
+
+/* RESTART */
+
+function restartGame(){
+
+remainingAnimals=[...animals];
+
+askedQuestions=[];
+
+guess.innerHTML="";
+
+logs.innerHTML="";
+
+buttons.innerHTML=
+`
+
+<button
+class="yes"
+onclick="answer(true)">
+
+✨ YES
+
+</button>
+
+<button
+class="no"
+onclick="answer(false)">
+
+🖤 NO
+
+</button>
+
+`;
+
+showQuestion();
+
+}
+
+/* START */
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
